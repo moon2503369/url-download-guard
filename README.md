@@ -1,42 +1,42 @@
-# URL- & Download-Wächter
+# URL & Download Guard
 
-Ein schlankes, lokales Windows-Tool mit vier Schutz- und Ordnungsfunktionen unter einer Oberfläche:
+A lightweight, local Windows utility combining protection and organization features under one interface:
 
-1. **URL-Wächter** – entfernt Tracker aus kopierten URLs
-2. **Download-Wächter** – quarantänt verdächtige Downloads
-3. **Auto-Sortierer** – sortiert unbedenkliche Dateien in Kategorien
-4. **Metadaten-Bereinigung** – entfernt EXIF-Daten aus Bildern
-5. **Secret-Scan** – findet hinterlassene Secrets im Code
+1. **URL Guard** – strips tracking parameters from copied URLs
+2. **Download Guard** – quarantines suspicious downloads
+3. **Auto Sorter** – sorts safe files into categories
+4. **Metadata Stripper** – removes EXIF data from images
+5. **Secret Scan** – detects leftover secrets in code
 
-Alle Module laufen lokal, ohne Netzwerkzugriff und ohne Telemetrie.
+All modules run locally, with no network access and no telemetry.
 
-## Modul-Übersicht
+## Module Overview
 
-| Modul | Tab in der GUI | Funktion |
+| Module | GUI Tab | Function |
 | :--- | :--- | :--- |
-| `cleaner.py` | Wächter | Überwacht die Zwischenablage, entfernt Tracking-Parameter (`utm_source`, `fbclid`, `gclid` etc.) aus kopierten http/https-URLs und schreibt die bereinigte URL zurück. |
-| `watcher.py` | Wächter | Überwacht den Windows-Downloads-Ordner in Echtzeit. Verschiebt Dateien mit verdächtigen Endungen (`.exe`, `.bat`, `.vbs` etc.) oder Doppel-Endungen (`.pdf.exe`) in den Unterordner `_Quarantaene`. Löscht niemals Dateien. Ignoriert temporäre Browser-Dateien (`.crdownload`, `.part`, `.tmp`). |
-| `sorter.py` | Sortierer | Sortiert unbedenkliche Dateien regelbasiert in konfigurierbare Unterordner (z. B. 3D-Assets `.fbx`, `.blend`, `.obj` nach `3D_Assets/`, Archive nach `Archive/`, Dokumente nach `Dokumente/`). Dateien in `_Quarantaene` oder mit verdächtigen/doppelten Endungen werden strikt ignoriert. Kollisionsschutz verhindert Überschreiben. In der GUI gibt es einen Schalter "Auto-Sortierung an/aus" und einen **Vorschau-Button (Dry-Run)**. |
-| `metadata_stripper.py` | Metadaten | Entfernt EXIF-/Metadaten aus Bildern (JPG, PNG, WebP, TIFF etc.) lokal per Pillow; optionaler Fallback über exiftool (Argumentliste, kein `shell=True`). Bereinigte Kopien landen im Unterordner `_Bereinigt` – Originale bleiben unverändert. Eigener An-/Ausschalter und Button "Ordner bereinigen". |
-| `secret_scanner.py` | Secret-Scan | Scannt einen wählbaren Projektordner lokal auf typische Secret-Muster: Private Keys, Bearer-Tokens, AWS/GitHub/GitLab/Slack-Token-Präfixe und `.env`-Treffer. Ignoriert `.git/`, `__pycache__/`, `venv/`, `node_modules/` und Binärdateien. Treffer erscheinen ausschließlich **maskiert** im System-Log – Secret-Inhalte werden nie geloggt oder gespeichert. |
-| `security_utils.py` | (kein Tab) | Zentrale Sicherheits-Bibliothek: Validierung von `config.json` (Typen, erlaubte Keys, sichere Defaults) und `is_safe_path()` für Pfad-Traversal- und Symlink-Schutz. Wird von allen Modulen gemeinsam genutzt. |
-| `main.py` | – | GUI (CustomTkinter, Dark Mode) mit Tab-Navigation, globalem An-/Ausschalter und gemeinsamem System-Log. |
-| `config.json` | – | Laufzeit-Konfiguration (wird automatisch erstellt, wird nicht in Git eingecheckt). |
-| `config.example.json` | – | Beispiel-Konfiguration **ohne persönliche Pfade oder Benutzernamen**; als Vorlage kopieren (`config.example.json` → `config.json`). |
+| `cleaner.py` | Guard | Monitors the clipboard, strips tracking parameters (`utm_source`, `fbclid`, `gclid`, etc.) from copied `http`/`https` URLs, and writes the cleaned URL back. |
+| `watcher.py` | Guard | Watches the Windows Downloads folder in real time. Moves files with suspicious extensions (`.exe`, `.bat`, `.vbs`, etc.) or double extensions (`.pdf.exe`) into the `_Quarantaene` subfolder. Never deletes files. Ignores temporary browser files (`.crdownload`, `.part`, `.tmp`). |
+| `sorter.py` | Sorter | Rule-based sorting of safe files into configurable subfolders (e.g. 3D assets `.fbx`, `.blend`, `.obj` to `3D_Assets/`, archives to `Archive/`, documents to `Dokumente/`). Files in `_Quarantaene` or with suspicious/double extensions are strictly ignored. Collision protection prevents overwriting. Includes an "Auto-Sortierung an/aus" toggle and a **Preview (Dry-Run)** button in the GUI. |
+| `metadata_stripper.py` | Metadata | Strips EXIF/metadata from images (JPG, PNG, WebP, TIFF, etc.) locally via Pillow; optional fallback via `exiftool` (argument list, no `shell=True`). Cleaned copies are placed in `_Bereinigt` – originals remain untouched. Includes its own toggle and a clean-folder button. |
+| `secret_scanner.py` | Secret Scan | Scans a selectable project folder locally for common secret patterns: private keys, bearer tokens, AWS/GitHub/GitLab/Slack token prefixes, and `.env` matches. Ignores `.git/`, `__pycache__/`, `venv/`, `node_modules/`, and binary files. Matches appear exclusively **masked** in the system log – secret contents are never logged or stored. |
+| `security_utils.py` | (no tab) | Central security library: validates `config.json` (types, allowed keys, safe defaults) and provides `is_safe_path()` for path-traversal and symlink protection. Shared across all modules. |
+| `main.py` | – | GUI (CustomTkinter, Dark Mode) with tab navigation, global on/off toggle, and shared system log. |
+| `config.json` | – | Runtime configuration (created automatically, not committed to Git). |
+| `config.example.json` | – | Example configuration **without personal paths or usernames**; copy as a template (`config.example.json` -> `config.json`). |
 
 ## Installation
 
-Stellen Sie sicher, dass Python installiert ist. Installieren Sie die Abhängigkeiten im Projektordner:
+Make sure Python is installed. Install the dependencies inside the project folder:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Hinweis: Für die Metadaten-Bereinigung wird `Pillow` benötigt und wird über `requirements.txt` automatisch installiert.
+Note: Metadata stripping requires `Pillow`, which is installed automatically via `requirements.txt`.
 
-## Starten
+## Running
 
-Starten Sie das Tool mit:
+Start the tool with:
 
 ```bash
 python main.py
@@ -44,55 +44,57 @@ python main.py
 
 ## Build (optional)
 
-Um eine Windows-EXE zu erstellen, führen Sie das PowerShell-Skript aus:
+To build a Windows EXE, run the PowerShell script:
 
 ```powershell
 .\build_exe.ps1
 ```
 
-Dies erzeugt eine Datei `dist\URL-Download-Waechter.exe` im Projektordner.  
-Hinweis:  
-- Die erste Ausführung erstellt die `build/`- und `dist/`-Ordner.  
-- Die erste Ausführung benötigt eine Internetverbindung, um Abhängigkeiten herunterzuladen.  
-- Die EXE ist konsolelos und verwendet Dark-Mode mit CustomTkinter.  
-- `config.example.json` muss vor dem ersten Start nach `config.json` kopiert werden.
-- Das Tool läuft ohne Netzwerkzugriff und ohne Telemetrie.
+This creates `dist\URL-Download-Waechter.exe` in the project folder.  
+Notes:
+- The first run creates the `build/` and `dist/` folders.
+- The first run requires an internet connection to download dependencies.
+- The EXE is console-less and uses Dark Mode with CustomTkinter.
+- `config.example.json` should be copied to `config.json` before the first run.
+- The tool runs with no network access and no telemetry.
 
-## Konfiguration
+## Configuration
 
-Die Datei `config.json` wird beim ersten Start automatisch erstellt. Sie können:
+`config.json` is created automatically on first run. You can:
 
-*   Die Liste der zu entfernenden Tracking-Parameter anpassen.
-*   Die Liste der verdächtigen Dateiendungen erweitern.
-*   Zusätzliche Dateiendungen zum Ignorieren hinzufügen.
-*   Die Sortier-Regeln (`sorting_rules`) mit eigenen Kategorien und Endungen erweitern.
+* Customize the list of tracking parameters to remove.
+* Extend the list of suspicious file extensions.
+* Add extra file extensions to ignore.
+* Expand sorting rules (`sorting_rules`) with custom categories and extensions.
 
-Die Datei `config.example.json` dient als saubere Vorlage ohne persönliche Daten – kopieren Sie sie nach `config.json` und passen Sie sie an.
+`config.example.json` serves as a clean template without personal data – copy it to `config.json` and adjust as needed.
 
-## .gitignore-Hinweis (Bereinigung)
+## .gitignore Note (Cleanup)
 
-Die `.gitignore` schließt lokale und persönliche Daten vom Git-Repository aus:
+`.gitignore` excludes local and personal data from the Git repository:
 
-*   `config.json` – enthält Ihre persönliche Konfiguration; die Beispiel-Datei `config.example.json` wird eingecheckt.
-*   `_Quarantaene/`, `_Bereinigt/` – Ihre lokalen Quarantäne- und Bereinigungsordner mit Dateien.
-*   `__pycache__/`, `*.pyc` – Python-Cache.
-*   `*.log`, `*.tmp`, `*.part`, `*.crdownload` – temporäre Dateien.
-*   `.env`, `.venv`, `venv/`, `env/` – virtuelle Umgebungen und lokale Secrets.
+* `config.json` – holds your personal configuration; the template `config.example.json` is committed.
+* `_Quarantaene/`, `_Bereinigt/` – your local quarantine and cleaned-file folders.
+* `__pycache__/`, `*.pyc` – Python cache.
+* `*.log`, `*.tmp`, `*.part`, `*.crdownload` – temporary files.
+* `.env`, `.venv`, `venv/`, `env/` – virtual environments and local secrets.
 
-**Wichtig:** Falls das Projekt bereits versehentlich mit `config.json` o. ä. committet wurde, entfernen Sie die Datei aus dem Index mit `git rm --cached config.json` und leeren Sie ggf. den Cache (`git gc`). Die Datei bleibt lokal erhalten, wird aber nicht mehr versioniert.
+**Important:** If the project was accidentally committed with `config.json` or similar files, remove it from the index with `git rm --cached config.json` and clean up if needed (`git gc`). The file stays locally without being tracked.
 
-## Privatsphäre & Sicherheit
+## Privacy & Security
 
-*   **Kein Netzwerkzugriff**: Das Tool enthält keine Netzwerk-Clients, Updater oder Telemetrie.
-*   **Lösch-Schutz**: Es werden niemals Dateien gelöscht – nur verschoben (Quarantäne/Sortierung).
-*   **Keine Klartext-Secrets im Log**: Der Secret-Scan zeigt nur maskierte Treffer (Pfad + Zeile + Musterart).
-*   **Path-Traversal-Schutz**: Alle Dateioperationen laufen über `security_utils.is_safe_path()`.
-*   **Kein `eval`/`exec`/`pickle` und kein `subprocess` mit `shell=True`**.
+* **No network access**: No network clients, updaters, or telemetry.
+* **Delete protection**: Files are never deleted – only moved (quarantine/sorting).
+* **No plaintext secrets in logs**: Secret Scan only shows masked matches (path + line + pattern type).
+* **Path-traversal protection**: File operations go through `security_utils.is_safe_path()`.
+* **No `eval`/`exec`/`pickle` and no `subprocess` with `shell=True`**.
 
-Ein vollständiger Sicherheitsbericht steht in `SECURITY.md`.
+A full security overview is available in `SECURITY.md`.
 
-## Grenzen des Tools
+## Limitations
 
-Dieses Tool ist ein lokales Hilfsmittel und **kein Ersatz für einen vollständigen Antivirenscanner**. Es erkennt nur heuristisch verdächtige Dateiendungen, scannt keine Dateiinhalte auf Malware und kann gezippte oder verschleierte Malware nicht erkennen.
+This tool is a local helper and **not a replacement for a full antivirus scanner**. It only detects suspicious file extensions heuristically, does not scan file contents for malware, and cannot detect zipped or obfuscated malware.
 
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+## License
+
+Licensed under the [MIT License](LICENSE).
