@@ -1,0 +1,99 @@
+{
+    "tracking_parameters": [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "fbclid",
+        "gclid",
+        "igshid",
+        "msclkid",
+        "ref",
+        "mc_cid",
+        "mc_eid"
+    ],
+    "suspicious_extensions": [
+        ".bat",
+        ".cmd",
+        ".ps1",
+        ".vbs",
+        ".js",
+        ".scr",
+        ".hta",
+        ".msi",
+        ".exe",
+        ".lnk",
+        ".iso"
+    ],
+    "ignore_extensions": [
+        ".crdownload",
+        ".part",
+        ".tmp"
+    ],
+    "quarantine_folder": "_Quarantaene",
+    "aggression_level": "quarantaene",
+    "allow_permanent_delete": false,
+    "stale_temp_hours": 24,
+    "allowlist_names": [],
+    "allowlist_extensions": [".pdf", ".docx", ".txt", ".csv", ".xlsx", ".pptx", ".zip"],
+    "sorting_rules": {
+        "3D_Assets": [
+            ".fbx",
+            ".blend",
+            ".obj",
+            ".stl",
+            ".gltf",
+            ".glb",
+            ".dae"
+        ],
+        "Archive": [
+            ".zip",
+            ".rar",
+            ".7z",
+            ".tar",
+            ".gz",
+            ".bz2"
+        ],
+        "Dokumente": [
+            ".pdf",
+            ".docx",
+            ".doc",
+            ".txt",
+            ".rtf",
+            ".odt",
+            ".xlsx",
+            ".xls",
+            ".pptx",
+            ".csv"
+        ],
+        "Bilder": [
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".webp",
+            ".gif",
+            ".svg",
+            ".bmp"
+        ],
+        "Audio_Video": [
+            ".mp4",
+            ".mkv",
+            ".avi",
+            ".mov",
+            ".mp3",
+            ".wav",
+            ".flac"
+        ],
+        "Code_Skripte": [
+            ".py",
+            ".js",
+            ".json",
+            ".html",
+            ".css",
+            ".cpp",
+            ".h",
+            ".rs"
+        ]
+    }
+}

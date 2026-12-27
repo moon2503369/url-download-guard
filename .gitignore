@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+.venv
+env/
+venv/
+ENV/
+*.log
+*.tmp
+*.part
+*.crdownload
+
+# Lokale, persönliche Konfiguration (config.example.json wird eingecheckt)
+config.json
+
+# Lokale Wächter-Ordner mit Nutzerdateien
+_Quarantaene/
+_Bereinigt/
+
+# Build- und Distribution-Dateien (nicht ins Git)
+build/
+dist/
+*.spec
+*.spec*
